@@ -1,0 +1,146 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - FIND IT</title>
+    
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'deep-navy': '#123358', 'ocean-blue': '#096288', 'sky-blue': '#97D7FF',
+                        'warm-cream': '#FFEFC4', 'light-surface-container-low': '#F7FAFC'
+                    },
+                    fontFamily: { 'body': ['Instrument Sans', 'sans-serif'], 'headline': ['Red Hat Text', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Red+Hat+Text:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+    
+    <style>
+        body {
+            font-family: 'Instrument Sans', sans-serif;
+            background-color: #F7FAFC;
+            color: #123358;
+        }
+
+        .material-symbols-outlined {
+            font-size: 20px;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <div class="min-h-screen flex flex-col">
+
+        <header class="sticky top-0 z-30 bg-[#123358] text-white shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            
+                <div class="flex items-center gap-8">
+                    <!-- Logo avec pastille blanche -->
+                    <a asp-controller="Annonce" asp-action="Index" class="inline-flex items-center shrink-0 bg-white rounded-lg px-2 py-1">
+                        <img src="~/images/logo-findit.png" alt="Logo FindIt" class="h-9 w-auto" />
+                    </a>
+
+                    <!-- Navigation Desktop -->
+                    <nav class="hidden md:flex items-center gap-1">
+                        <a asp-controller="Annonce" asp-action="Index"
+                           class="px-3.5 py-2 rounded text-sm font-semibold text-white hover:bg-[#096288] transition-colors">
+                            Accueil
+                        </a>
+                        <a asp-controller="Annonce" asp-action="Create"
+                           class="px-3.5 py-2 rounded text-sm font-semibold text-white hover:bg-[#096288] transition-colors">
+                            Publier une annonce
+                        </a>
+                        <a asp-controller="Message" asp-action="Index"
+                           class="px-3.5 py-2 rounded text-sm font-semibold text-white hover:bg-[#096288] transition-colors">
+                            Messages
+                        </a>
+                    </nav>
+                </div>
+
+                <!-- Actions Droite -->
+                <div class="flex items-center gap-2 sm:gap-3">
+              
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <div class="relative">
+                            <button type="button" id="profile-menu-btn" class="inline-flex items-center gap-2.5 rounded-full py-1 pl-1 pr-2.5 hover:bg-[#096288] transition-colors">
+                                <div class="w-8 h-8 rounded-full bg-[#97D7FF] text-[#123358] flex items-center justify-center font-bold">
+                                    @User.Identity.Name?.Substring(0, 1).ToUpper()
+                                </div>
+                                <span class="hidden lg:inline text-sm font-semibold text-white">@User.Identity.Name</span>
+                                <span class="material-symbols-outlined text-[18px] text-[#97D7FF]">expand_more</span>
+                            </button>
+
+                            <div id="profile-dropdown" class="hidden absolute right-0 mt-2 w-56 rounded-md bg-white border border-gray-200 shadow-lg py-1.5 z-40 text-[#123358]">
+                                <div class="px-4 py-2.5 border-b border-gray-200">
+                                    <p class="text-sm font-semibold text-gray-800">@User.Identity.Name</p>
+                                </div>
+                                
+                                <a asp-controller="Profil" asp-action="Index" class="flex items-center gap-2.5 px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                    <span class="material-symbols-outlined text-[18px] text-[#4D8D9C]">person</span>
+                                    <span>Mon Profil</span>
+                                </a>
+                                
+                                <a asp-controller="Annonce" asp-action="MyAnnonces" class="flex items-center gap-2.5 px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                    <span class="material-symbols-outlined text-[18px] text-[#4D8D9C]">inventory_2</span>
+                                    <span>Mes annonces</span>
+                                </a>
+                                
+                                <div class="my-1 border-t border-gray-200"></div>
+                                <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline m-0">
+                                    <button type="submit" class="flex w-full items-center gap-2.5 px-4 py-2 text-sm text-red-600 hover:bg-red-50 text-left">
+                                        <span class="material-symbols-outlined text-[18px]">logout</span>
+                                        <span>Déconnexion</span>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <a asp-controller="Account" asp-action="Login" class="px-4 py-2 rounded text-sm font-semibold text-white hover:bg-[#096288]">Connexion</a>
+                        <a asp-controller="Account" asp-action="Register" class="px-4 py-2 rounded text-sm font-semibold bg-[#97D7FF] text-[#123358] hover:bg-white">Inscription</a>
+                    }
+                </div>
+            </div>
+        </header>
+
+        <main role="main" class="flex-1 pb-3">
+            @RenderBody()
+        </main>
+
+        <footer class="bg-white border-t border-gray-200 mt-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-sm text-gray-500">
+                © 2026 FIND IT — Plateforme communautaire d'objets perdus et trouvés
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const profileBtn = document.getElementById('profile-menu-btn');
+            const dropdown = document.getElementById('profile-dropdown');
+            if (profileBtn && dropdown) {
+                profileBtn.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    dropdown.classList.toggle('hidden');
+                });
+                document.addEventListener('click', function (e) {
+                    if (!profileBtn.contains(e.target) && !dropdown.contains(e.target)) {
+                        dropdown.classList.add('hidden');
+                    }
+                });
+            }
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

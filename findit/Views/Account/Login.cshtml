@@ -1,0 +1,32 @@
+﻿@{
+    ViewData["Title"] = "Connexion (Test)";
+}
+
+<div class="max-w-md mx-auto px-4 py-16">
+    <div class="bg-white border border-gray-200 rounded-lg shadow-sm p-8">
+        <h1 class="text-2xl font-bold text-[#123358] mb-6 text-center">Connexion (Test)</h1>
+        
+        <form asp-action="Login" method="post" class="flex flex-col gap-4">
+            <input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl" />
+            
+            <div class="flex flex-col gap-1.5">
+                <label class="text-sm font-semibold text-gray-700">Email</label>
+                <input type="email" name="email" value="test@findit.com" class="w-full rounded border border-gray-300 px-3 py-2.5 text-sm focus:border-[#096288] outline-none" required />
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+                <label class="text-sm font-semibold text-gray-700">Mot de passe</label>
+                <input type="password" name="motDePasse" value="Test123!" class="w-full rounded border border-gray-300 px-3 py-2.5 text-sm focus:border-[#096288] outline-none" required />
+            </div>
+
+            <button type="submit" class="w-full rounded bg-[#123358] text-white px-5 py-2.5 font-semibold hover:bg-[#096288] transition-colors mt-2">
+                Se connecter
+            </button>
+        </form>
+
+        <p class="text-xs text-gray-500 text-center mt-4">
+            Ceci est une page de test temporaire.<br />
+            Votre collègue créera la vraie page de connexion.
+        </p>
+    </div>
+</div>

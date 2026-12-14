@@ -1,0 +1,93 @@
+﻿@model List<FindIt.Models.Annonce>
+@{
+    ViewData["Title"] = "Mes annonces";
+}
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-6">
+
+    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-gray-200 pb-4">
+        <div>
+            <h1 class="text-3xl font-bold text-[#123358]">Mes annonces</h1>
+            <p class="text-sm text-gray-500 mt-1">Retrouvez toutes les annonces que vous avez publiées.</p>
+        </div>
+        <a asp-action="Create" class="inline-flex items-center gap-2 rounded bg-[#123358] text-white px-5 py-2.5 font-semibold hover:bg-[#096288] transition-colors">
+            <span class="material-symbols-outlined">add_circle</span>
+            Nouvelle annonce
+        </a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="bg-white border border-gray-200 rounded-lg shadow-sm p-12 text-center text-gray-500">
+            <span class="material-symbols-outlined text-6xl mb-4 text-[#97D7FF]">inventory_2</span>
+            <p class="text-lg font-semibold">Vous n'avez publié aucune annonce.</p>
+            <p class="text-sm mt-2">Cliquez sur le bouton ci-dessus pour publier votre première annonce.</p>
+        </div>
+    }
+    else
+    {
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+            @foreach (var annonce in Model)
+            {
+                <article class="rounded-lg bg-white border border-gray-200 overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col justify-between h-full">
+                    <div class="flex flex-col">
+                        <div class="relative aspect-[4/3] bg-gray-100 overflow-hidden">
+                            @if (annonce.Photos != null && annonce.Photos.Any())
+                            {
+                                <img src="@annonce.Photos.First().CheminFichier" alt="@annonce.Titre" class="w-full h-full object-cover">
+                            }
+                            else
+                            {
+                                <div class="w-full h-full flex items-center justify-center text-gray-400 bg-gray-200">
+                                    <span class="material-symbols-outlined text-4xl">image</span>
+                                </div>
+                            }
+                            @if (annonce.NoTypeAnnonce == 1)
+                            {
+                                <span class="absolute top-3 left-3 inline-flex items-center rounded-full bg-red-100 text-red-800 px-3 py-1 text-xs font-bold uppercase shadow-sm">PERDU</span>
+                            }
+                            else
+                            {
+                                <span class="absolute top-3 left-3 inline-flex items-center rounded-full bg-green-100 text-green-800 px-3 py-1 text-xs font-bold uppercase shadow-sm">TROUVÉ</span>
+                            }
+                        </div>
+                        <div class="p-4 flex flex-col gap-2.5">
+                            <h3 class="font-bold text-lg text-[#123358] line-clamp-1">@annonce.Titre</h3>
+                            <div class="text-sm text-gray-500">
+                                <span>@(annonce.Objet?.Categorie?.Nom ?? "Non spécifié")</span> • <span>@(annonce.Objet?.Couleur ?? "Non spécifiée")</span>
+                            </div>
+                            <div class="text-sm text-gray-500 flex flex-col gap-1">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="material-symbols-outlined text-[16px] text-[#4D8D9C]">calendar_today</span>
+                                    <span>@annonce.DatePublication.ToString("dd MMM yyyy")</span>
+                                </div>
+                            </div>
+                            <p class="text-sm text-gray-600 line-clamp-2">@annonce.Description</p>
+                        </div>
+                    </div>
+                    <footer class="px-4 py-3 bg-gray-50 border-t border-gray-200 flex flex-col gap-2">
+                        <div class="flex items-center justify-between text-xs text-gray-500 mb-1">
+                            <span class="flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[16px]">chat_bubble_outline</span>
+                                @(annonce.Commentaires?.Count ?? 0) commentaire(s)
+                            </span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <a asp-action="Details" asp-route-id="@annonce.IdAnnonce" class="w-full inline-flex items-center justify-center rounded bg-[#97D7FF] text-[#123358] px-3 py-2 text-sm font-semibold hover:bg-[#123358] hover:text-white transition-colors">
+                                Voir
+                            </a>
+                            <a asp-action="Edit" asp-route-id="@annonce.IdAnnonce" class="w-full inline-flex items-center justify-center rounded bg-amber-500 text-white px-3 py-2 text-sm font-semibold hover:bg-amber-600 transition-colors">
+                                Modifier
+                            </a>
+                        </div>
+                        <form asp-action="Delete" asp-route-id="@annonce.IdAnnonce" method="post" onsubmit="return confirm('Supprimer cette annonce ?');">
+                            <button type="submit" class="w-full inline-flex items-center justify-center rounded border border-red-300 text-red-600 px-3 py-2 text-sm font-semibold hover:bg-red-50 transition-colors">
+                                Supprimer
+                            </button>
+                        </form>
+                    </footer>
+                </article>
+            }
+        </div>
+    }
+</div>

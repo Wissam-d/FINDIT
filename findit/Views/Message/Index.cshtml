@@ -1,0 +1,45 @@
+﻿@model List<FindIt.Models.Conversation>
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<FindIt.Models.Utilisateur> UserManager
+
+@{
+    ViewData["Title"] = "Mes Messages";
+    var userId = UserManager.GetUserId(User);
+}
+
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <h1 class="text-3xl font-bold text-[#123358] mb-6">Mes Messages</h1>
+
+    @if (!Model.Any())
+    {
+        <div class="bg-white border border-gray-200 rounded-lg shadow-sm p-12 text-center text-gray-500">
+            <span class="material-symbols-outlined text-6xl mb-4 text-[#97D7FF]">chat</span>
+            <p class="text-lg font-semibold">Aucune conversation</p>
+            <p class="text-sm mt-2">Contactez un utilisateur depuis une annonce pour démarrer.</p>
+            <a asp-controller="Annonce" asp-action="Index" class="inline-block mt-4 text-[#096288] font-semibold hover:underline">Voir les annonces</a>
+        </div>
+    }
+    else
+    {
+        <div class="bg-white border border-gray-200 rounded-lg shadow-sm overflow-hidden flex flex-col">
+            @foreach (var conv in Model)
+            {
+                var autre = conv.Participants.FirstOrDefault(p => p.Id != userId);
+                var dernierMessage = conv.Messages.OrderByDescending(m => m.DateEnvoie).FirstOrDefault();
+                
+                <a asp-action="Conversation" asp-route-id="@conv.IdConversation" class="flex items-center gap-4 p-4 border-b border-gray-200 hover:bg-gray-50 transition-colors">
+                    <div class="w-12 h-12 rounded-full bg-[#97D7FF] text-[#123358] flex items-center justify-center font-bold text-lg shrink-0">
+                        @(autre?.Prenom?.Substring(0, 1) ?? "?")
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex justify-between items-baseline">
+                            <span class="font-semibold text-gray-800">@(autre != null ? $"{autre.Prenom} {autre.Nom}" : "Utilisateur inconnu")</span>
+                            <span class="text-xs text-gray-500">@(dernierMessage != null ? dernierMessage.DateEnvoie.ToString("dd MMM HH:mm") : "")</span>
+                        </div>
+                        <p class="text-sm text-gray-500 truncate">@(dernierMessage?.Contenu ?? "Aucun message")</p>
+                    </div>
+                </a>
+            }
+        </div>
+    }
+</div>
