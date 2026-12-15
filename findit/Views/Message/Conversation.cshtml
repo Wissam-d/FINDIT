@@ -7,29 +7,27 @@
     var currentUserId = UserManager.GetUserId(User);
 }
 
-<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col h-[calc(100vh-180px)]">
+<div class="max-w-4xl mx-auto px-6 py-8 flex flex-col h-[calc(100vh-180px)]">
 
-    <!-- En-tête -->
-    <div class="flex items-center gap-4 mb-4 pb-4 border-b border-gray-200">
-        <a asp-action="Index" class="text-gray-500 hover:text-[#123358]">
+    <div class="flex items-center gap-4 mb-4 pb-4 border-b border-sand">
+        <a asp-action="Index" class="text-bark hover:text-forest">
             <span class="material-symbols-outlined">arrow_back</span>
         </a>
-        <div class="w-12 h-12 rounded-full bg-[#97D7FF] text-[#123358] flex items-center justify-center font-bold text-lg">
+        <div class="w-12 h-12 rounded-full bg-sage text-parchment flex items-center justify-center font-bold text-lg">
             @Model.AutreUtilisateur.Prenom.Substring(0, 1).ToUpper()
         </div>
         <div>
-            <h2 class="font-bold text-lg text-[#123358]">@Model.AutreUtilisateur.Prenom @Model.AutreUtilisateur.Nom</h2>
-            <p class="text-xs text-gray-500">@Model.AutreUtilisateur.Email</p>
+            <h2 class="font-display text-2xl text-forest">@Model.AutreUtilisateur.Prenom @Model.AutreUtilisateur.Nom</h2>
+            <p class="text-xs text-bark">@Model.AutreUtilisateur.Email</p>
         </div>
     </div>
 
-    <!-- Zone des messages -->
-    <div class="flex-1 overflow-y-auto bg-gray-50 border border-gray-200 rounded-lg p-4 flex flex-col gap-4 mb-4">
+    <div class="flex-1 overflow-y-auto bg-parchment border border-sand rounded-3xl p-4 flex flex-col gap-4 mb-4">
         @if (!Model.Messages.Any())
         {
-            <div class="text-center text-gray-500 my-auto">
-                <span class="material-symbols-outlined text-4xl mb-2 text-gray-300">chat_bubble_outline</span>
-                <p>Aucun message pour l'instant.</p>
+            <div class="text-center text-bark my-auto">
+                <span class="material-symbols-outlined text-4xl mb-2 text-sage">chat_bubble_outline</span>
+                <p class="font-display text-lg text-forest">Aucun message pour l'instant.</p>
                 <p class="text-sm">Envoyez le premier message pour démarrer la discussion.</p>
             </div>
         }
@@ -38,11 +36,10 @@
             @foreach (var msg in Model.Messages)
             {
                 var estMoi = msg.ExpediteurId == currentUserId;
-                
                 <div class="flex @(estMoi ? "justify-end" : "justify-start")">
-                    <div class="max-w-[75%] rounded-lg px-4 py-2.5 @(estMoi ? "bg-[#123358] text-white rounded-br-none" : "bg-white border border-gray-200 text-gray-800 rounded-bl-none")">
+                    <div class="max-w-[75%] rounded-2xl px-4 py-2.5 @(estMoi ? "bg-sage text-parchment rounded-br-none" : "bg-cream border border-sand text-forest rounded-bl-none")">
                         <p class="text-sm">@msg.Contenu</p>
-                        <span class="text-[10px] @(estMoi ? "text-gray-300" : "text-gray-500") block mt-1 text-right">
+                        <span class="text-[10px] @(estMoi ? "text-parchment/70" : "text-bark") block mt-1 text-right">
                             @msg.DateEnvoie.ToString("dd/MM à HH:mm")
                         </span>
                     </div>
@@ -51,14 +48,11 @@
         }
     </div>
 
-    <!-- Formulaire d'envoi -->
     <form asp-action="Envoyer" method="post" class="flex gap-2">
         <input type="hidden" name="idConversation" value="@Model.Conversation.IdConversation" />
-        <input type="text" name="contenu" placeholder="Écrivez votre message..."
-               class="flex-1 rounded-lg border border-gray-300 px-4 py-3 text-sm focus:border-[#096288] outline-none"
-               required autocomplete="off" />
-        <button type="submit" class="rounded-lg bg-[#123358] text-white px-6 py-3 font-semibold hover:bg-[#096288] transition-colors flex items-center gap-2">
-            <span class="material-symbols-outlined text-[20px]">send</span>
+        <input type="text" name="contenu" placeholder="Écrivez votre message..." class="flex-1 rounded-2xl border-sand bg-cream text-sm text-forest placeholder:text-bark focus:border-sage focus:ring-0" required autocomplete="off" />
+        <button type="submit" class="px-6 py-3 rounded-2xl bg-clay text-parchment text-sm font-bold hover:bg-sage transition-colors flex items-center gap-2">
+            <span class="material-symbols-outlined text-[18px]">send</span>
             <span class="hidden sm:inline">Envoyer</span>
         </button>
     </form>

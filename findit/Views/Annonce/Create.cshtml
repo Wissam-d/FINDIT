@@ -3,64 +3,80 @@
     ViewData["Title"] = "Publier une annonce";
 }
 
-<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-    <h1 class="text-3xl font-bold text-[#123358] mb-6">Publier une annonce</h1>
-    
-    <div class="bg-white border border-gray-200 rounded-lg shadow-sm p-6 sm:p-8">
-        <form asp-action="Create" method="post" enctype="multipart/form-data" class="flex flex-col gap-5">
-            <div asp-validation-summary="ModelOnly" class="text-red-600 text-sm bg-red-50 p-3 rounded"></div>
+<div class="max-w-3xl mx-auto px-6 py-10">
+    <!-- En-tête -->
+    <div class="mb-8">
+        <h1 class="font-display text-4xl text-forest">Publier une annonce</h1>
+        <p class="text-sm text-bark mt-2">Partagez les détails de l'objet perdu ou trouvé pour aider la communauté.</p>
+    </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="flex flex-col gap-1.5">
-                    <label asp-for="NoTypeAnnonce" class="text-sm font-semibold text-gray-700">Type d'annonce</label>
-                    <select asp-for="NoTypeAnnonce" asp-items="Model.TypesAnnonces" class="w-full rounded border border-gray-300 px-3 py-2.5 text-sm focus:border-[#096288] outline-none">
+    <!-- Formulaire -->
+    <div class="bg-parchment border border-sand rounded-3xl p-6 sm:p-8 shadow-sm">
+        <form asp-action="Create" method="post" enctype="multipart/form-data" class="flex flex-col gap-6">
+            <div asp-validation-summary="ModelOnly" class="text-clay text-sm bg-clay-soft p-3 rounded-2xl"></div>
+
+            <!-- Type & Catégorie -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="flex flex-col gap-2">
+                    <label asp-for="NoTypeAnnonce" class="text-xs font-bold uppercase tracking-wider text-bark">Type d'annonce</label>
+                    <select asp-for="NoTypeAnnonce" asp-items="Model.TypesAnnonces" class="rounded-2xl border-sand bg-cream text-sm text-forest focus:border-sage focus:ring-0">
                         <option value="">-- Choisir (Perdu / Trouvé) --</option>
                     </select>
-                    <span asp-validation-for="NoTypeAnnonce" class="text-red-500 text-xs"></span>
+                    <span asp-validation-for="NoTypeAnnonce" class="text-clay text-xs"></span>
                 </div>
-                <div class="flex flex-col gap-1.5">
-                    <label asp-for="IdCategorie" class="text-sm font-semibold text-gray-700">Catégorie</label>
-                    <select asp-for="IdCategorie" asp-items="Model.Categories" class="w-full rounded border border-gray-300 px-3 py-2.5 text-sm focus:border-[#096288] outline-none">
+                <div class="flex flex-col gap-2">
+                    <label asp-for="IdCategorie" class="text-xs font-bold uppercase tracking-wider text-bark">Catégorie</label>
+                    <select asp-for="IdCategorie" asp-items="Model.Categories" class="rounded-2xl border-sand bg-cream text-sm text-forest focus:border-sage focus:ring-0">
                         <option value="">-- Choisir une catégorie --</option>
                     </select>
-                    <span asp-validation-for="IdCategorie" class="text-red-500 text-xs"></span>
+                    <span asp-validation-for="IdCategorie" class="text-clay text-xs"></span>
                 </div>
             </div>
 
-            <div class="flex flex-col gap-1.5">
-                <label asp-for="Titre" class="text-sm font-semibold text-gray-700">Titre de l'annonce</label>
-                <input asp-for="Titre" placeholder="Ex: Clé perdue près de la gare..." class="w-full rounded border border-gray-300 px-3 py-2.5 text-sm focus:border-[#096288] outline-none">
-                <span asp-validation-for="Titre" class="text-red-500 text-xs"></span>
+            <!-- Titre -->
+            <div class="flex flex-col gap-2">
+                <label asp-for="Titre" class="text-xs font-bold uppercase tracking-wider text-bark">Titre de l'annonce</label>
+                <input asp-for="Titre" placeholder="Ex: Clé perdue près de la gare..." class="rounded-2xl border-sand bg-cream text-sm text-forest placeholder:text-bark focus:border-sage focus:ring-0" />
+                <span asp-validation-for="Titre" class="text-clay text-xs"></span>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="flex flex-col gap-1.5">
-                    <label asp-for="NomObjet" class="text-sm font-semibold text-gray-700">Nom de l'objet</label>
-                    <input asp-for="NomObjet" placeholder="Ex: Portefeuille" class="w-full rounded border border-gray-300 px-3 py-2.5 text-sm focus:border-[#096288] outline-none">
-                    <span asp-validation-for="NomObjet" class="text-red-500 text-xs"></span>
+            <!-- Objet & Couleur -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="flex flex-col gap-2">
+                    <label asp-for="NomObjet" class="text-xs font-bold uppercase tracking-wider text-bark">Nom de l'objet</label>
+                    <input asp-for="NomObjet" placeholder="Ex: Portefeuille" class="rounded-2xl border-sand bg-cream text-sm text-forest placeholder:text-bark focus:border-sage focus:ring-0" />
+                    <span asp-validation-for="NomObjet" class="text-clay text-xs"></span>
                 </div>
-                <div class="flex flex-col gap-1.5">
-                    <label asp-for="CouleurObjet" class="text-sm font-semibold text-gray-700">Couleur</label>
-                    <input asp-for="CouleurObjet" placeholder="Ex: Noir" class="w-full rounded border border-gray-300 px-3 py-2.5 text-sm focus:border-[#096288] outline-none">
+                <div class="flex flex-col gap-2">
+                    <label asp-for="CouleurObjet" class="text-xs font-bold uppercase tracking-wider text-bark">Couleur</label>
+                    <input asp-for="CouleurObjet" placeholder="Ex: Noir" class="rounded-2xl border-sand bg-cream text-sm text-forest placeholder:text-bark focus:border-sage focus:ring-0" />
                 </div>
             </div>
 
-            <div class="flex flex-col gap-1.5">
-                <label asp-for="Description" class="text-sm font-semibold text-gray-700">Description détaillée</label>
-                <textarea asp-for="Description" rows="4" placeholder="Décrivez l'objet..." class="w-full rounded border border-gray-300 px-3 py-2.5 text-sm focus:border-[#096288] outline-none"></textarea>
-                <span asp-validation-for="Description" class="text-red-500 text-xs"></span>
+            <!-- Description -->
+            <div class="flex flex-col gap-2">
+                <label asp-for="Description" class="text-xs font-bold uppercase tracking-wider text-bark">Description détaillée</label>
+                <textarea asp-for="Description" rows="4" placeholder="Décrivez l'objet (marque, signes distinctifs, lieu de perte...)" class="rounded-2xl border-sand bg-cream text-sm text-forest placeholder:text-bark focus:border-sage focus:ring-0"></textarea>
+                <span asp-validation-for="Description" class="text-clay text-xs"></span>
             </div>
 
-            <div class="flex flex-col gap-1.5">
-                <label asp-for="NouvellesPhotos" class="text-sm font-semibold text-gray-700">Photos (optionnel)</label>
-                <input asp-for="NouvellesPhotos" type="file" multiple accept="image/*" class="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-[#096288] outline-none file:mr-3 file:py-1 file:px-3 file:rounded file:border-0 file:bg-gray-100 file:text-gray-700 hover:file:bg-gray-200">
+            <!-- Photos -->
+            <div class="flex flex-col gap-2">
+                <label asp-for="NouvellesPhotos" class="text-xs font-bold uppercase tracking-wider text-bark">Photos (optionnel)</label>
+                <label class="border-2 border-dashed border-sage/40 bg-moss/40 rounded-2xl p-6 text-center cursor-pointer hover:bg-moss/60 transition-colors">
+                    <span class="material-symbols-outlined text-sage text-[32px] block mb-1">photo_camera</span>
+                    <span class="text-xs font-bold text-sage-dark">Cliquez pour sélectionner une ou plusieurs photos</span>
+                    <input asp-for="NouvellesPhotos" type="file" multiple accept="image/*" class="hidden" />
+                </label>
             </div>
 
-            <div class="flex items-center gap-3 pt-2">
-                <button type="submit" class="inline-flex items-center justify-center rounded bg-[#123358] text-white px-6 py-2.5 font-semibold hover:bg-[#096288] transition-colors">
-                    Publier l'annonce
+            <!-- Boutons -->
+            <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-sand">
+                <button type="submit" class="px-6 py-3 rounded-2xl bg-clay text-parchment text-sm font-bold hover:bg-sage transition-colors flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px]">publish</span>
+                    <span>Publier l'annonce</span>
                 </button>
-                <a asp-action="Index" class="inline-flex items-center justify-center rounded border border-gray-300 px-6 py-2.5 font-semibold text-gray-700 hover:bg-gray-50 transition-colors">
+                <a asp-action="Index" class="px-6 py-3 rounded-2xl bg-cream border border-sand text-bark text-sm font-bold hover:bg-moss transition-colors">
                     Annuler
                 </a>
             </div>

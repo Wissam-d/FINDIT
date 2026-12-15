@@ -6,92 +6,92 @@
     ViewData["Title"] = Model.Annonce.Titre;
 }
 
-<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-8">
+<main class="max-w-7xl mx-auto px-6 py-8 flex flex-col gap-8">
 
     <div class="flex flex-wrap items-center justify-between gap-4">
-        <a asp-action="Index" class="inline-flex items-center gap-1.5 font-semibold text-[#123358] hover:underline">
+        <a asp-action="Index" class="inline-flex items-center gap-1.5 text-sm font-bold text-clay hover:underline">
             <span class="material-symbols-outlined text-[20px]">arrow_back</span>
             <span>Retour aux annonces</span>
         </a>
-        <span class="text-sm text-gray-500">Réf. #FI-@Model.Annonce.IdAnnonce</span>
+        <span class="text-xs text-bark">Réf. #FI-@Model.Annonce.IdAnnonce</span>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
-        <!-- Colonne de gauche : Image, Description, Commentaires -->
+        <!-- GAUCHE -->
         <div class="lg:col-span-8 flex flex-col gap-6">
 
-            <section class="rounded-lg bg-white border border-gray-200 shadow-sm p-4 sm:p-5">
-                <div class="relative aspect-[16/10] rounded-md overflow-hidden bg-gray-100">
+            <section class="bg-parchment border border-sand rounded-3xl p-4 sm:p-5">
+                <div class="relative aspect-[16/10] rounded-2xl overflow-hidden bg-moss">
                     @if (Model.Annonce.Photos != null && Model.Annonce.Photos.Any())
                     {
                         <img src="@Model.Annonce.Photos.First().CheminFichier" alt="@Model.Annonce.Titre" class="w-full h-full object-cover">
                     }
                     else
                     {
-                        <div class="w-full h-full flex items-center justify-center text-gray-400"><span class="material-symbols-outlined text-5xl">image</span></div>
+                        <div class="w-full h-full flex items-center justify-center text-bark"><span class="material-symbols-outlined text-5xl">image</span></div>
                     }
-                    <span class="absolute top-4 left-4 inline-flex items-center rounded-full @(Model.Annonce.NoTypeAnnonce == 1 ? "bg-red-100 text-red-800" : "bg-green-100 text-green-800") px-3.5 py-1.5 text-xs font-bold uppercase shadow-sm">
+                    <span class="absolute top-4 left-4 px-4 py-1.5 rounded-full @(Model.Annonce.NoTypeAnnonce == 1 ? "bg-clay-soft text-clay" : "bg-moss text-sage-dark") text-xs font-bold uppercase shadow-sm">
                         @(Model.Annonce.NoTypeAnnonce == 1 ? "PERDU" : "TROUVÉ")
                     </span>
                 </div>
             </section>
 
-            <section class="rounded-lg bg-white border border-gray-200 shadow-sm p-6 sm:p-8 flex flex-col gap-6">
-                <h1 class="text-3xl font-bold text-[#123358]">@Model.Annonce.Titre</h1>
-                
-                <p class="text-gray-600 text-lg leading-relaxed">@Model.Annonce.Description</p>
+            <section class="bg-parchment border border-sand rounded-3xl p-6 sm:p-8 flex flex-col gap-6">
+                <h1 class="font-display text-4xl text-forest">@Model.Annonce.Titre</h1>
+                <p class="text-base text-bark leading-relaxed">@Model.Annonce.Description</p>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-md bg-gray-50 border border-gray-200">
-                    <div><span class="text-xs text-gray-500 font-semibold">Catégorie</span><p class="font-medium text-gray-800">@(Model.Annonce.Objet?.Categorie?.Nom ?? "Non spécifiée")</p></div>
-                    <div><span class="text-xs text-gray-500 font-semibold">Couleur</span><p class="font-medium text-gray-800">@(Model.Annonce.Objet?.Couleur ?? "Non spécifiée")</p></div>
-                    <div><span class="text-xs text-gray-500 font-semibold">Date de publication</span><p class="font-medium text-gray-800">@Model.Annonce.DatePublication.ToString("dd MMMM yyyy à HH:mm")</p></div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-2xl bg-cream border border-sand">
+                    <div><span class="text-xs text-bark block">Catégorie</span><p class="font-bold text-forest">@(Model.Annonce.Objet?.Categorie?.Nom ?? "Non spécifiée")</p></div>
+                    <div><span class="text-xs text-bark block">Couleur</span><p class="font-bold text-forest">@(Model.Annonce.Objet?.Couleur ?? "Non spécifiée")</p></div>
+                    <div><span class="text-xs text-bark block">Date</span><p class="font-bold text-forest">@Model.Annonce.DatePublication.ToString("dd MMMM yyyy à HH:mm")</p></div>
                 </div>
 
                 @if (Model.EstProprietaire)
                 {
-                    <div class="flex items-center gap-3 pt-2 border-t border-gray-200">
-                        <a asp-action="Edit" asp-route-id="@Model.Annonce.IdAnnonce" class="inline-flex items-center justify-center rounded bg-amber-500 text-white px-5 py-2 font-semibold hover:bg-amber-600 transition-colors">Modifier</a>
-                        <form asp-action="Delete" asp-route-id="@Model.Annonce.IdAnnonce" method="post" class="d-inline m-0" onsubmit="return confirm('Supprimer cette annonce ?');">
-                            <button type="submit" class="inline-flex items-center justify-center rounded bg-red-600 text-white px-5 py-2 font-semibold hover:bg-red-700 transition-colors">Supprimer</button>
+                    <div class="flex items-center gap-3 pt-2 border-t border-sand">
+                        <a asp-action="Edit" asp-route-id="@Model.Annonce.IdAnnonce" class="px-5 py-2 rounded-2xl bg-clay text-parchment text-sm font-bold hover:bg-sage transition-colors">Modifier</a>
+                        <form asp-action="Delete" asp-route-id="@Model.Annonce.IdAnnonce" method="post" class="m-0" onsubmit="return confirm('Supprimer cette annonce ?');">
+                            <button type="submit" class="px-5 py-2 rounded-2xl bg-clay-soft text-clay text-sm font-bold hover:bg-clay hover:text-parchment transition-colors">Supprimer</button>
                         </form>
                     </div>
                 }
             </section>
 
-            <section class="rounded-lg bg-white border border-gray-200 shadow-sm p-6 sm:p-8 flex flex-col gap-6">
-                <h2 class="text-xl font-bold text-[#123358]">Commentaires (@Model.Annonce.Commentaires.Count)</h2>
+            <!-- Commentaires -->
+            <section class="bg-parchment border border-sand rounded-3xl p-6 sm:p-8 flex flex-col gap-6">
+                <h2 class="font-display text-2xl text-forest">Commentaires (@Model.Annonce.Commentaires.Count)</h2>
                 
                 @if (User.Identity.IsAuthenticated)
                 {
                     <form asp-action="AjouterCommentaire" method="post" class="flex flex-col gap-3">
                         <input type="hidden" name="IdAnnonce" value="@Model.Annonce.IdAnnonce" />
-                        <textarea name="NouveauCommentaire" rows="3" placeholder="Écrire un commentaire..." class="w-full rounded border border-gray-300 p-3.5 text-sm outline-none focus:border-[#096288]" required></textarea>
-                        <div class="flex justify-end"><button type="submit" class="rounded bg-[#123358] text-white px-5 py-2 text-sm font-semibold hover:bg-[#096288]">Publier</button></div>
+                        <textarea name="NouveauCommentaire" rows="3" placeholder="Écrire un commentaire..." class="rounded-2xl border-sand bg-cream text-sm text-forest placeholder:text-bark focus:border-sage focus:ring-0" required></textarea>
+                        <div class="flex justify-end"><button type="submit" class="px-5 py-2 rounded-2xl bg-sage text-parchment text-sm font-bold hover:bg-sage-dark transition-colors">Publier</button></div>
                     </form>
                 }
                 else
                 {
-                    <p class="text-gray-500 text-sm"><a asp-controller="Account" asp-action="Login" class="text-[#096288] underline">Connectez-vous</a> pour commenter.</p>
+                    <p class="text-sm text-bark"><a asp-controller="Account" asp-action="Login" class="text-clay font-bold underline">Connectez-vous</a> pour commenter.</p>
                 }
 
-                <div class="flex flex-col gap-4 pt-2 border-t border-gray-200">
+                <div class="flex flex-col gap-4 pt-2 border-t border-sand">
                     @if (!Model.Annonce.Commentaires.Any())
                     {
-                        <p class="text-gray-500 text-sm text-center py-4">Soyez le premier à commenter !</p>
+                        <p class="text-sm text-bark text-center py-4">Soyez le premier à commenter !</p>
                     }
                     @foreach (var c in Model.Annonce.Commentaires.OrderByDescending(x => x.DateCreation))
                     {
-                        <article class="flex gap-3.5 items-start pt-3">
-                            <div class="w-10 h-10 rounded-full bg-[#97D7FF] text-[#123358] flex items-center justify-center font-bold shrink-0">
+                        <article class="flex gap-3.5 items-start">
+                            <div class="w-10 h-10 rounded-full bg-sage text-parchment flex items-center justify-center font-bold shrink-0">
                                 @(c.Utilisateur?.Prenom?.Substring(0, 1) ?? "A")
                             </div>
-                            <div class="flex flex-col gap-1 flex-1 rounded-md bg-gray-50 p-4">
+                            <div class="flex flex-col gap-1 flex-1 rounded-2xl bg-cream p-4">
                                 <div class="flex justify-between items-center">
-                                    <span class="font-semibold text-sm text-gray-800">@(c.Utilisateur != null ? $"{c.Utilisateur.Prenom} {c.Utilisateur.Nom}" : "Anonyme")</span>
-                                    <span class="text-xs text-gray-500">@c.DateCreation.ToString("dd MMM yyyy à HH:mm")</span>
+                                    <span class="font-bold text-sm text-forest">@(c.Utilisateur != null ? $"{c.Utilisateur.Prenom} {c.Utilisateur.Nom}" : "Anonyme")</span>
+                                    <span class="text-xs text-bark">@c.DateCreation.ToString("dd MMM yyyy à HH:mm")</span>
                                 </div>
-                                <p class="text-sm text-gray-600">@c.Contenu</p>
+                                <p class="text-sm text-bark">@c.Contenu</p>
                             </div>
                         </article>
                     }
@@ -99,39 +99,30 @@
             </section>
         </div>
 
-        <!-- Colonne de droite : Auteur et bouton Contacter -->
+        <!-- DROITE -->
         <div class="lg:col-span-4 flex flex-col gap-6">
-            <div class="rounded-lg bg-white border border-gray-200 shadow-sm p-6 flex flex-col gap-4">
-                <h3 class="text-lg font-bold text-[#123358]">À propos de l'auteur</h3>
-                
+            <div class="bg-parchment border border-sand rounded-3xl p-6 flex flex-col gap-4">
+                <h3 class="font-display text-xl text-forest">À propos de l'auteur</h3>
                 <div class="flex items-center gap-3">
-                    <div class="w-12 h-12 rounded-full bg-[#123358] text-white flex items-center justify-center font-bold text-lg">
+                    <div class="w-12 h-12 rounded-full bg-sage text-parchment flex items-center justify-center font-bold text-lg">
                         @(Model.Annonce.Utilisateur?.Prenom?.Substring(0, 1) ?? "A")
                     </div>
-                    <div>
-                        <p class="font-semibold text-gray-800">@(Model.Annonce.Utilisateur != null ? $"{Model.Annonce.Utilisateur.Prenom} {Model.Annonce.Utilisateur.Nom}" : "Anonyme")</p>
-                    </div>
+                    <div><p class="font-bold text-forest">@(Model.Annonce.Utilisateur != null ? $"{Model.Annonce.Utilisateur.Prenom} {Model.Annonce.Utilisateur.Nom}" : "Anonyme")</p></div>
                 </div>
 
                 @if (!Model.EstProprietaire && User.Identity.IsAuthenticated)
                 {
                     <form asp-controller="Message" asp-action="Contacter" method="post" class="mt-2">
                         <input type="hidden" name="idAnnonce" value="@Model.Annonce.IdAnnonce" />
-                        <button type="submit" class="w-full inline-flex items-center justify-center gap-2 rounded bg-[#123358] text-white px-4 py-3 font-semibold hover:bg-[#096288] transition-colors shadow-sm">
+                        <button type="submit" class="w-full py-3 rounded-2xl bg-clay text-parchment text-sm font-bold hover:bg-sage transition-colors flex items-center justify-center gap-2">
                             <span class="material-symbols-outlined text-[18px]">chat</span>
-                            Contacter l'auteur
+                            <span>Contacter l'auteur</span>
                         </button>
                     </form>
                 }
                 else if (Model.EstProprietaire)
                 {
-                    <p class="text-sm text-gray-500 text-center mt-2">C'est votre annonce.</p>
-                }
-                else if (!User.Identity.IsAuthenticated)
-                {
-                    <p class="text-sm text-gray-500 text-center mt-2">
-                        <a asp-controller="Account" asp-action="Login" class="text-[#096288] underline">Connectez-vous</a> pour contacter l'auteur.
-                    </p>
+                    <p class="text-sm text-bark text-center">C'est votre annonce.</p>
                 }
             </div>
         </div>

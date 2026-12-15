@@ -1,45 +1,181 @@
-﻿@model List<FindIt.Models.Conversation>
+﻿@model FindIt.Models.ViewModels.ConversationViewModel
 @using Microsoft.AspNetCore.Identity
 @inject UserManager<FindIt.Models.Utilisateur> UserManager
 
 @{
-    ViewData["Title"] = "Mes Messages";
-    var userId = UserManager.GetUserId(User);
+    ViewData["Title"] = "Messages";
+    var conversations = ViewBag.Conversations as List<FindIt.Models.Conversation> ?? new List<FindIt.Models.Conversation>();
+    var activeId = (int)ViewBag.ActiveId;
+    var userId = (string)ViewBag.UserId;
+    var totalNonLus = Model.MessagesNonLus;
 }
 
-<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-    <h1 class="text-3xl font-bold text-[#123358] mb-6">Mes Messages</h1>
+<main class="flex-1 max-w-7xl w-full mx-auto px-6 py-8 flex flex-col gap-6">
 
-    @if (!Model.Any())
-    {
-        <div class="bg-white border border-gray-200 rounded-lg shadow-sm p-12 text-center text-gray-500">
-            <span class="material-symbols-outlined text-6xl mb-4 text-[#97D7FF]">chat</span>
-            <p class="text-lg font-semibold">Aucune conversation</p>
-            <p class="text-sm mt-2">Contactez un utilisateur depuis une annonce pour démarrer.</p>
-            <a asp-controller="Annonce" asp-action="Index" class="inline-block mt-4 text-[#096288] font-semibold hover:underline">Voir les annonces</a>
+    <!-- En-tête -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+            <h1 class="font-display text-3xl text-forest">Messages</h1>
+            <p class="text-sm text-bark">Coordonnez-vous en toute sécurité avec les propriétaires et les trouveurs.</p>
         </div>
-    }
-    else
-    {
-        <div class="bg-white border border-gray-200 rounded-lg shadow-sm overflow-hidden flex flex-col">
-            @foreach (var conv in Model)
+        <div class="flex items-center gap-2 text-xs">
+            <span class="px-3.5 py-1.5 rounded-full bg-moss text-sage-dark font-bold tabular-nums">@conversations.Count conversation(s)</span>
+            @if (totalNonLus > 0)
             {
-                var autre = conv.Participants.FirstOrDefault(p => p.Id != userId);
-                var dernierMessage = conv.Messages.OrderByDescending(m => m.DateEnvoie).FirstOrDefault();
-                
-                <a asp-action="Conversation" asp-route-id="@conv.IdConversation" class="flex items-center gap-4 p-4 border-b border-gray-200 hover:bg-gray-50 transition-colors">
-                    <div class="w-12 h-12 rounded-full bg-[#97D7FF] text-[#123358] flex items-center justify-center font-bold text-lg shrink-0">
-                        @(autre?.Prenom?.Substring(0, 1) ?? "?")
-                    </div>
-                    <div class="flex-1 min-w-0">
-                        <div class="flex justify-between items-baseline">
-                            <span class="font-semibold text-gray-800">@(autre != null ? $"{autre.Prenom} {autre.Nom}" : "Utilisateur inconnu")</span>
-                            <span class="text-xs text-gray-500">@(dernierMessage != null ? dernierMessage.DateEnvoie.ToString("dd MMM HH:mm") : "")</span>
-                        </div>
-                        <p class="text-sm text-gray-500 truncate">@(dernierMessage?.Contenu ?? "Aucun message")</p>
-                    </div>
-                </a>
+                <span class="px-3.5 py-1.5 rounded-full bg-clay-soft text-clay font-bold tabular-nums">@totalNonLus non lu(s)</span>
             }
         </div>
-    }
-</div>
+    </div>
+
+    <!-- Workspace -->
+    <div class="bg-parchment border border-sand rounded-3xl overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12 min-h-[640px]">
+
+        <!-- GAUCHE : Liste des conversations -->
+        <aside class="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-sand flex flex-col bg-parchment">
+            <div class="p-4 border-b border-sand">
+                <div class="flex items-center gap-2.5 bg-cream border border-sand rounded-2xl px-3.5 py-2">
+                    <span class="material-symbols-outlined text-bark text-[19px]">search</span>
+                    <input id="convoSearch" type="text" placeholder="Rechercher une conversation..." class="w-full border-0 bg-transparent p-0 text-sm text-forest placeholder:text-bark focus:ring-0">
+                </div>
+            </div>
+
+            <div id="convoList" class="flex-1 overflow-y-auto divide-y divide-sand">
+                @if (!conversations.Any())
+                {
+                    <div class="p-8 text-center text-bark">
+                        <span class="material-symbols-outlined text-4xl mb-2 text-sage">chat_bubble_outline</span>
+                        <p class="font-display text-lg text-forest">Aucune conversation</p>
+                        <p class="text-xs mt-1">Contactez un utilisateur depuis une annonce pour démarrer.</p>
+                    </div>
+                }
+                else
+                {
+                    @foreach (var conv in conversations)
+                    {
+                        var autre = conv.Participants.FirstOrDefault(p => p.Id != userId);
+                        var dernierMessage = conv.Messages.OrderByDescending(m => m.DateEnvoie).FirstOrDefault();
+                        var nonLus = conv.Messages.Count(m => m.ExpediteurId != userId && !m.EstLu);
+                        var isActive = conv.IdConversation == activeId;
+                        var initiales = autre != null ? $"{autre.Prenom?.Substring(0, 1)}{autre.Nom?.Substring(0, 1)}" : "??";
+
+                        <a asp-action="Index" asp-route-id="@conv.IdConversation"
+                           class="w-full text-left p-4 flex items-start gap-3.5 transition-colors block @(isActive ? "bg-cream border-l-4 border-sage" : "hover:bg-cream/60")">
+                            <div class="w-12 h-12 rounded-2xl bg-sage text-parchment flex items-center justify-center font-bold text-sm shrink-0 border border-sand">
+                                @initiales
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="font-bold text-sm text-forest truncate">@(autre != null ? $"{autre.Prenom} {autre.Nom}" : "Utilisateur inconnu")</span>
+                                    <span class="text-[11px] text-bark tabular-nums shrink-0">@(dernierMessage != null ? dernierMessage.DateEnvoie.ToString("dd/MM HH:mm") : "")</span>
+                                </div>
+                                <div class="text-xs font-semibold text-clay truncate">@conv.Messages.FirstOrDefault()?.Contenu</div>
+                                <div class="flex items-center justify-between gap-2 mt-1">
+                                    <p class="text-xs text-bark truncate">@(dernierMessage?.Contenu ?? "Aucun message")</p>
+                                    @if (nonLus > 0)
+                                    {
+                                        <span class="w-5 h-5 rounded-full bg-sage text-parchment text-[10px] font-bold flex items-center justify-center shrink-0 tabular-nums">@nonLus</span>
+                                    }
+                                </div>
+                            </div>
+                        </a>
+                    }
+                }
+            </div>
+        </aside>
+
+        <!-- DROITE : Chat actif -->
+        <section class="lg:col-span-8 flex flex-col bg-cream/50">
+            @if (Model.Conversation == null)
+            {
+                <div class="flex-1 flex flex-col items-center justify-center text-bark p-8">
+                    <span class="material-symbols-outlined text-5xl text-sage mb-3">forum</span>
+                    <p class="font-display text-xl text-forest">Sélectionnez une conversation</p>
+                    <p class="text-sm">Choisissez une conversation à gauche pour commencer.</p>
+                </div>
+            }
+            else
+            {
+                <!-- En-tête du chat -->
+                <div class="p-5 border-b border-sand bg-parchment flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-center gap-3.5">
+                        <span class="w-11 h-11 rounded-full bg-sage text-parchment font-bold text-sm flex items-center justify-center shrink-0">
+                            @Model.Initiales
+                        </span>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h2 class="font-display text-xl text-forest">@Model.NomComplet</h2>
+                                <span class="px-2.5 py-0.5 rounded-full bg-moss text-sage-dark text-[11px] font-bold">Actif</span>
+                            </div>
+                            <p class="text-xs text-bark">@Model.AutreUtilisateur.Email</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fil de discussion -->
+                <div id="chatThread" class="flex-1 p-6 overflow-y-auto flex flex-col gap-4">
+                    @if (!Model.Messages.Any())
+                    {
+                        <div class="text-center text-bark my-auto">
+                            <span class="material-symbols-outlined text-4xl mb-2 text-sage">chat_bubble_outline</span>
+                            <p class="font-display text-lg text-forest">Aucun message pour l'instant.</p>
+                            <p class="text-sm">Envoyez le premier message pour démarrer la discussion.</p>
+                        </div>
+                    }
+                    else
+                    {
+                        @foreach (var msg in Model.Messages)
+                        {
+                            var estMoi = msg.ExpediteurId == userId;
+                            <div class="flex flex-col @(estMoi ? "items-end" : "items-start") gap-1">
+                                <div class="max-w-[75%] px-4 py-3 rounded-2xl text-sm leading-relaxed @(estMoi ? "bg-sage text-parchment" : "bg-parchment border border-sand text-forest")">
+                                    @msg.Contenu
+                                </div>
+                                <span class="text-[11px] text-bark px-1 tabular-nums">
+                                    @msg.DateEnvoie.ToString("dd/MM HH:mm")
+                                </span>
+                            </div>
+                        }
+                    }
+                </div>
+
+                <!-- Réponses rapides + formulaire -->
+                <div class="p-4 border-t border-sand bg-parchment flex flex-col gap-3">
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="quickReply('Pouvons-nous nous retrouver à l\'accueil de la gare ?')" class="px-3 py-1 rounded-full bg-cream border border-sand text-xs font-semibold text-bark hover:text-forest hover:border-sage transition-colors">Proposer un lieu de rencontre</button>
+                        <button type="button" onclick="quickReply('Pourriez-vous décrire un détail à l\'intérieur pour confirmer ?')" class="px-3 py-1 rounded-full bg-cream border border-sand text-xs font-semibold text-bark hover:text-forest hover:border-sage transition-colors">Demander un détail de vérification</button>
+                        <button type="button" onclick="quickReply('Parfait, je serai là à 17h30 !')" class="px-3 py-1 rounded-full bg-cream border border-sand text-xs font-semibold text-bark hover:text-forest hover:border-sage transition-colors">Confirmer l'heure</button>
+                    </div>
+                    <form asp-action="Envoyer" method="post" class="flex items-center gap-3">
+                        <input type="hidden" name="idConversation" value="@Model.Conversation.IdConversation" />
+                        <input id="msgInput" name="contenu" type="text" placeholder="Écrire un message..." class="flex-1 rounded-2xl border-sand bg-cream px-4 py-3 text-sm text-forest placeholder:text-bark focus:border-sage focus:ring-0" required autocomplete="off" />
+                        <button type="submit" class="px-6 py-3 rounded-2xl bg-sage text-parchment text-sm font-bold hover:bg-sage-dark transition-colors flex items-center gap-2 shrink-0">
+                            <span>Envoyer</span>
+                            <span class="material-symbols-outlined text-[18px]">send</span>
+                        </button>
+                    </form>
+                </div>
+            }
+        </section>
+    </div>
+</main>
+
+@section Scripts {
+    <script>
+        function quickReply(text) {
+            const inp = document.getElementById('msgInput');
+            if (inp) {
+                inp.value = text;
+                inp.focus();
+            }
+        }
+
+        // Filtre de recherche dans la liste des conversations
+        document.getElementById('convoSearch')?.addEventListener('input', function (e) {
+            const q = e.target.value.toLowerCase();
+            document.querySelectorAll('#convoList a').forEach(a => {
+                const txt = a.textContent.toLowerCase();
+                a.style.display = txt.includes(q) ? '' : 'none';
+            });
+        });
+    </script>
+}

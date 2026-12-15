@@ -34,7 +34,11 @@ namespace FindIt.Models.ViewModels
         [Display(Name = "Ajouter des photos")]
         public List<IFormFile>? NouvellesPhotos { get; set; }
 
-        public List<string> PhotosExistantes { get; set; } = new List<string>();
+        // Photos existantes (pour l'affichage)
+        public List<Photo> PhotosExistantes { get; set; } = new List<Photo>();
+
+        // ⭐ NOUVEAU : IDs des photos à supprimer
+        public List<int> PhotosASupprimer { get; set; } = new List<int>();
 
         public IEnumerable<SelectListItem> Categories { get; set; } = new List<SelectListItem>();
         public IEnumerable<SelectListItem> TypesAnnonces { get; set; } = new List<SelectListItem>();

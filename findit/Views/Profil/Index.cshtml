@@ -1,43 +1,51 @@
 ﻿@model FindIt.Models.ViewModels.ProfilViewModel
-
 @{
     ViewData["Title"] = "Mon Profil";
 }
 
-<div class="container mt-4">
-    <h2>Mon Profil</h2>
-    <hr />
-    <div class="row">
-        <div class="col-md-6">
-            <form asp-action="Index" method="post">
-                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<div class="max-w-3xl mx-auto px-6 py-10">
+    <div class="mb-8">
+        <h1 class="font-display text-4xl text-forest">Mon Profil</h1>
+        <p class="text-sm text-bark mt-2">Mettez à jour vos informations personnelles.</p>
+    </div>
 
-                <div class="mb-3">
-                    <label asp-for="Nom" class="form-label"></label>
-                    <input asp-for="Nom" class="form-control" />
-                    <span asp-validation-for="Nom" class="text-danger"></span>
+    @if (TempData["Success"] != null)
+    {
+        <div class="bg-moss text-sage-dark p-3 rounded-2xl mb-4 text-sm font-bold">@TempData["Success"]</div>
+    }
+
+    <div class="bg-parchment border border-sand rounded-3xl p-6 sm:p-8 shadow-sm">
+        <form asp-action="Index" method="post" class="flex flex-col gap-6">
+            <div asp-validation-summary="ModelOnly" class="text-clay text-sm bg-clay-soft p-3 rounded-2xl"></div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="flex flex-col gap-2">
+                    <label asp-for="Nom" class="text-xs font-bold uppercase tracking-wider text-bark">Nom</label>
+                    <input asp-for="Nom" class="rounded-2xl border-sand bg-cream text-sm text-forest focus:border-sage focus:ring-0" />
+                    <span asp-validation-for="Nom" class="text-clay text-xs"></span>
                 </div>
-
-                <div class="mb-3">
-                    <label asp-for="Prenom" class="form-label"></label>
-                    <input asp-for="Prenom" class="form-control" />
-                    <span asp-validation-for="Prenom" class="text-danger"></span>
+                <div class="flex flex-col gap-2">
+                    <label asp-for="Prenom" class="text-xs font-bold uppercase tracking-wider text-bark">Prénom</label>
+                    <input asp-for="Prenom" class="rounded-2xl border-sand bg-cream text-sm text-forest focus:border-sage focus:ring-0" />
+                    <span asp-validation-for="Prenom" class="text-clay text-xs"></span>
                 </div>
+            </div>
 
-                <div class="mb-3">
-                    <label asp-for="Email" class="form-label"></label>
-                    <input asp-for="Email" class="form-control" readonly />
-                </div>
+            <div class="flex flex-col gap-2">
+                <label asp-for="Email" class="text-xs font-bold uppercase tracking-wider text-bark">Email</label>
+                <input asp-for="Email" readonly class="rounded-2xl border-sand bg-moss/40 text-sm text-bark outline-none cursor-not-allowed" />
+            </div>
 
-                <div class="mb-3">
-                    <label asp-for="Telephone" class="form-label"></label>
-                    <input asp-for="Telephone" class="form-control" />
-                    <span asp-validation-for="Telephone" class="text-danger"></span>
-                </div>
+            <div class="flex flex-col gap-2">
+                <label asp-for="Telephone" class="text-xs font-bold uppercase tracking-wider text-bark">Téléphone</label>
+                <input asp-for="Telephone" class="rounded-2xl border-sand bg-cream text-sm text-forest focus:border-sage focus:ring-0" />
+                <span asp-validation-for="Telephone" class="text-clay text-xs"></span>
+            </div>
 
-                <button type="submit" class="btn btn-primary">Enregistrer</button>
-            </form>
-        </div>
+            <div class="flex items-center gap-3 pt-4 border-t border-sand">
+                <button type="submit" class="px-6 py-3 rounded-2xl bg-clay text-parchment text-sm font-bold hover:bg-sage transition-colors">Enregistrer</button>
+            </div>
+        </form>
     </div>
 </div>
 

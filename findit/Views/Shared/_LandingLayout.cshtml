@@ -1,0 +1,117 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - FINDIT</title>
+    
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FCF9F5', parchment: '#F3ECE4', moss: '#EFE5DC',
+                        sage: '#5C1A29', 'sage-dark': '#3D0F1A', clay: '#9E4626',
+                        'clay-bright': '#C45A33', 'clay-soft': '#F7E8E1', forest: '#2A181B',
+                        bark: '#6B5358', sand: '#E2D6CA',
+                    },
+                    fontFamily: {
+                        display: ['"Fraunces"', 'Georgia', 'serif'],
+                        sans: ['"Nunito Sans"', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+    <style>
+        .material-symbols-outlined {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            line-height: 1 !important;
+            box-sizing: content-box;
+            overflow: hidden;
+            white-space: nowrap;
+            direction: ltr;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body class="bg-cream text-forest font-sans antialiased">
+    <div class="min-h-screen flex flex-col">
+
+        <!-- Barre de navigation minimaliste -->
+        <div class="sticky top-0 z-30 pt-4 px-4 sm:px-6">
+            <header class="max-w-7xl mx-auto bg-parchment/95 border border-sand rounded-full px-5 sm:px-7 py-2.5 shadow-md flex items-center justify-between gap-4">
+                
+                <!-- Logo seul (sans texte) -->
+                <a asp-controller="Home" asp-action="Index" class="flex items-center shrink-0">
+                    <img src="~/images/logo-findit.png" alt="FINDIT logo" class="h-10 w-auto object-contain rounded-lg" />
+                </a>
+
+                <nav class="hidden lg:flex items-center gap-1 text-sm font-semibold">
+                    <a href="#how-it-works" class="px-4 py-2 rounded-full text-bark hover:text-forest hover:bg-cream transition-colors">Comment ça marche</a>
+                </nav>
+
+                <div class="flex items-center gap-2.5 shrink-0">
+                    <a asp-controller="Account" asp-action="Login" class="px-4 py-2 rounded-full border border-sand bg-cream text-forest text-xs font-bold hover:border-sage transition-colors">Connexion</a>
+                    <a asp-controller="Account" asp-action="Register" class="px-5 py-2.5 rounded-full bg-sage text-parchment text-xs font-bold hover:bg-sage-dark transition-colors shadow-sm">Inscription</a>
+                </div>
+            </header>
+        </div>
+
+        <main role="main" class="flex-1">
+            @RenderBody()
+        </main>
+
+        <!-- Footer -->
+        <footer class="border-t border-sand bg-parchment/85 py-12 mt-16">
+            <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+                <div class="md:col-span-4 flex flex-col gap-3">
+                    <!-- Logo seul dans le footer -->
+                    <div class="flex items-center">
+                        <img src="~/images/logo-findit.png" alt="FINDIT logo" class="h-10 w-auto object-contain rounded-lg" />
+                    </div>
+                    <p class="text-xs text-bark leading-relaxed max-w-xs">
+                        Une plateforme communautaire d'objets perdus et trouvés, fondée sur la confiance et la simplicité.
+                    </p>
+                </div>
+
+                <div class="md:col-span-5 grid grid-cols-2 gap-6 text-xs">
+                    <div class="flex flex-col gap-2.5">
+                        <span class="font-bold uppercase tracking-wider text-forest">Plateforme</span>
+                        <a href="#how-it-works" class="text-bark hover:text-forest">Comment ça marche</a>
+                    </div>
+                    <div class="flex flex-col gap-2.5">
+                        <span class="font-bold uppercase tracking-wider text-forest">Support &amp; Légal</span>
+                        <a href="#" class="text-bark hover:text-forest">Contact</a>
+                        <a href="#" class="text-bark hover:text-forest">Confidentialité</a>
+                    </div>
+                </div>
+
+                <div class="md:col-span-3 flex flex-col gap-3">
+                    <span class="text-xs font-bold uppercase tracking-wider text-forest">Suivez-nous</span>
+                    <div class="flex items-center gap-2.5">
+                        <a href="#" class="w-9 h-9 rounded-full bg-cream border border-sand flex items-center justify-center text-sage hover:border-sage transition-colors">
+                            <span class="material-symbols-outlined text-[18px]">photo_camera</span>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-cream border border-sand flex items-center justify-center text-sage hover:border-sage transition-colors">
+                            <span class="material-symbols-outlined text-[18px]">public</span>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-cream border border-sand flex items-center justify-center text-sage hover:border-sage transition-colors">
+                            <span class="material-symbols-outlined text-[18px]">mail</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

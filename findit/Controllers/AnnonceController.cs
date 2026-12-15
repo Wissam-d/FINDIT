@@ -54,7 +54,7 @@ namespace FindIt.Controllers
             return View(viewModel);
         }
 
-        // GET: /Annonce/MyAnnonces (Annonces de l'utilisateur connecté)
+        // GET: /Annonce/MyAnnonces
         [Authorize]
         public async Task<IActionResult> MyAnnonces()
         {
@@ -70,7 +70,6 @@ namespace FindIt.Controllers
                 .OrderByDescending(a => a.DatePublication)
                 .ToListAsync();
 
-            // On renvoie directement la liste (la vue doit être @model List<Annonce>)
             return View(mesAnnonces);
         }
 
@@ -184,7 +183,7 @@ namespace FindIt.Controllers
                 NoTypeAnnonce = annonce.NoTypeAnnonce,
                 NomObjet = annonce.Objet.Nom,
                 CouleurObjet = annonce.Objet.Couleur,
-                PhotosExistantes = annonce.Photos.Where(p => p.Actif).Select(p => p.CheminFichier).ToList(),
+                PhotosExistantes = annonce.Photos.Where(p => p.Actif).ToList(), // ⭐ Liste de Photo (entités)
                 Categories = await GetCategoriesSelectList(),
                 TypesAnnonces = await GetTypesAnnoncesSelectList()
             };
@@ -202,6 +201,7 @@ namespace FindIt.Controllers
 
             var annonce = await _context.Annonces
                 .Include(a => a.Objet)
+                .Include(a => a.Photos) // ⭐ Inclure les photos pour pouvoir les supprimer
                 .FirstOrDefaultAsync(a => a.IdAnnonce == id);
 
             if (annonce == null) return NotFound();
@@ -216,8 +216,28 @@ namespace FindIt.Controllers
                 annonce.Objet.Couleur = model.CouleurObjet;
                 annonce.Objet.IdCategorie = model.IdCategorie;
 
-                _context.Update(annonce);
+                // ⭐ SUPPRESSION DES PHOTOS SÉLECTIONNÉES
+                if (model.PhotosASupprimer != null && model.PhotosASupprimer.Any())
+                {
+                    foreach (var photoId in model.PhotosASupprimer)
+                    {
+                        var photo = annonce.Photos.FirstOrDefault(p => p.IdPhoto == photoId);
+                        if (photo != null)
+                        {
+                            // Supprimer le fichier physique du serveur
+                            string filePath = Path.Combine(_webHostEnvironment.WebRootPath, photo.CheminFichier.TrimStart('/'));
+                            if (System.IO.File.Exists(filePath))
+                            {
+                                System.IO.File.Delete(filePath);
+                            }
 
+                            // Supprimer l'entrée en base
+                            _context.Photos.Remove(photo);
+                        }
+                    }
+                }
+
+                // ⭐ AJOUT DES NOUVELLES PHOTOS
                 if (model.NouvellesPhotos != null && model.NouvellesPhotos.Any())
                 {
                     foreach (var photo in model.NouvellesPhotos)
@@ -237,8 +257,10 @@ namespace FindIt.Controllers
                 return RedirectToAction(nameof(Details), new { id = annonce.IdAnnonce });
             }
 
+            // Si erreur, recharger les listes et les photos existantes
             model.Categories = await GetCategoriesSelectList();
             model.TypesAnnonces = await GetTypesAnnoncesSelectList();
+            model.PhotosExistantes = annonce.Photos.Where(p => p.Actif).ToList();
             return View(model);
         }
 

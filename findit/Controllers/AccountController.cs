@@ -42,7 +42,9 @@ namespace FindIt.Controllers
             }
 
             await _signInManager.SignInAsync(user, isPersistent: false);
-            return Redirect(returnUrl);
+
+            // ⭐ MODIFICATION : Toujours rediriger vers l'espace utilisateur après connexion
+            return RedirectToAction("Index", "Annonce");
         }
 
         // --- INSCRIPTION TEMPORAIRE ---
@@ -96,7 +98,9 @@ namespace FindIt.Controllers
         public async Task<IActionResult> Logout()
         {
             await _signInManager.SignOutAsync();
-            return RedirectToAction("Index", "Annonce");
+
+            // ⭐ MODIFICATION : Rediriger vers la landing page après déconnexion
+            return RedirectToAction("Index", "Home");
         }
     }
 }

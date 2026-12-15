@@ -1,8 +1,228 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model List<FindIt.Models.Annonce>
+@{
+    ViewData["Title"] = "FINDIT — Lost Something? Let's Find It Together.";
+    Layout = "_LandingLayout"; // ⭐ Utilise la barre de navigation minimaliste (Connexion / Inscription uniquement)
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<!-- 1. Hero Section -->
+<section class="relative overflow-hidden bg-gradient-to-b from-parchment via-cream to-cream pt-12 pb-8 border-b border-sand/60">
+    <div class="max-w-7xl w-full mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-6 flex flex-col gap-6">
+            <div class="inline-flex items-center gap-2 self-start px-4 py-1.5 rounded-full bg-clay-soft border border-clay/20 text-clay text-xs font-bold shadow-sm">
+                <span class="material-symbols-outlined text-[16px]">verified_user</span>
+                <span>Community-Powered Lost &amp; Found</span>
+            </div>
+
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-forest leading-tight text-balance">
+                Lost Something? Let's Find It Together.
+            </h1>
+
+            <p class="text-base sm:text-lg text-bark leading-relaxed max-w-xl text-pretty">
+                FINDIT connects people searching for misplaced essentials with honest neighbors who found them—built on trust, simplicity, and real community connection.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 pt-1">
+                <a asp-controller="Annonce" asp-action="Index" class="px-7 py-4 rounded-2xl bg-sage text-parchment text-sm font-bold shadow-lg hover:bg-sage-dark transition-all flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[20px]">search</span>
+                    <span>Find an Object</span>
+                </a>
+                <a asp-controller="Annonce" asp-action="Create" class="px-7 py-4 rounded-2xl bg-clay text-parchment text-sm font-bold shadow-lg hover:bg-sage-dark transition-all flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[20px]">add_circle</span>
+                    <span>Report a Found Object</span>
+                </a>
+            </div>
+
+            <!-- Stats dynamiques -->
+            <div class="grid grid-cols-3 gap-6 pt-6 border-t border-sand max-w-lg">
+                <div>
+                    <div class="font-display text-3xl text-sage font-bold tabular-nums">@ViewBag.TotalObjetsRetrouves+</div>
+                    <div class="text-xs text-bark font-semibold mt-0.5">Objects Reunited</div>
+                </div>
+                <div>
+                    <div class="font-display text-3xl text-clay font-bold tabular-nums">48h</div>
+                    <div class="text-xs text-bark font-semibold mt-0.5">Average Return</div>
+                </div>
+                <div>
+                    <div class="font-display text-3xl text-forest font-bold tabular-nums">100%</div>
+                    <div class="text-xs text-bark font-semibold mt-0.5">Free &amp; Trusted</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Composition visuelle avec les vraies annonces -->
+        <div class="lg:col-span-6 relative">
+            <div class="bg-gradient-to-br from-sage/10 via-parchment to-clay/15 border border-sand rounded-3xl p-4 sm:p-5 shadow-xl grid grid-cols-12 gap-3.5">
+                <div class="col-span-7 flex flex-col gap-3.5">
+                    @if (Model != null && Model.Any())
+                    {
+                        <!-- Grande carte : 1ère annonce -->
+                        <div class="relative rounded-2xl overflow-hidden border border-sand bg-cream shadow-sm">
+                            @if (Model[0].Photos != null && Model[0].Photos.Any())
+                            {
+                                <img src="@Model[0].Photos.First().CheminFichier" alt="@Model[0].Titre" class="w-full h-52 object-cover" />
+                            }
+                            else
+                            {
+                                <div class="w-full h-52 bg-moss flex items-center justify-center"><span class="material-symbols-outlined text-4xl text-bark">image</span></div>
+                            }
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full @(Model[0].NoTypeAnnonce == 1 ? "bg-sage text-parchment" : "bg-clay text-parchment") text-[11px] font-bold shadow">
+                                @(Model[0].NoTypeAnnonce == 1 ? "Lost" : "Found")
+                            </span>
+                            <span class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-parchment/95 text-forest text-xs font-bold shadow-sm">
+                                @(Model[0].Objet?.Categorie?.Nom ?? "Objet")
+                            </span>
+                        </div>
+
+                        <!-- 2 petites cartes -->
+                        <div class="grid grid-cols-2 gap-3.5">
+                            @for (int i = 1; i < Math.Min(3, Model.Count); i++)
+                            {
+                                var ann = Model[i];
+                                <div class="relative rounded-2xl overflow-hidden border border-sand bg-cream shadow-sm">
+                                    @if (ann.Photos != null && ann.Photos.Any())
+                                    {
+                                        <img src="@ann.Photos.First().CheminFichier" alt="@ann.Titre" class="w-full h-36 object-cover" />
+                                    }
+                                    else
+                                    {
+                                        <div class="w-full h-36 bg-moss flex items-center justify-center"><span class="material-symbols-outlined text-3xl text-bark">image</span></div>
+                                    }
+                                    <span class="absolute bottom-2 left-2 px-2.5 py-0.5 rounded-full bg-parchment/95 text-forest text-[11px] font-bold">
+                                        @(ann.Objet?.Categorie?.Nom ?? "Objet")
+                                    </span>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <!-- Placeholder si aucune annonce -->
+                        <div class="relative rounded-2xl overflow-hidden border border-sand bg-cream shadow-sm">
+                            <div class="w-full h-52 bg-moss flex items-center justify-center"><span class="material-symbols-outlined text-5xl text-sage">inventory_2</span></div>
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-sage text-parchment text-[11px] font-bold shadow">Lost</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3.5">
+                            <div class="relative rounded-2xl overflow-hidden border border-sand bg-cream shadow-sm">
+                                <div class="w-full h-36 bg-moss flex items-center justify-center"><span class="material-symbols-outlined text-3xl text-sage">key</span></div>
+                            </div>
+                            <div class="relative rounded-2xl overflow-hidden border border-sand bg-cream shadow-sm">
+                                <div class="w-full h-36 bg-moss flex items-center justify-center"><span class="material-symbols-outlined text-3xl text-sage">account_balance_wallet</span></div>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <div class="col-span-5 flex flex-col gap-3.5">
+                    @if (Model != null && Model.Count > 3)
+                    {
+                        <div class="relative rounded-2xl overflow-hidden border border-sand bg-cream shadow-sm">
+                            @if (Model[3].Photos != null && Model[3].Photos.Any())
+                            {
+                                <img src="@Model[3].Photos.First().CheminFichier" alt="@Model[3].Titre" class="w-full h-48 object-cover" />
+                            }
+                            else
+                            {
+                                <div class="w-full h-48 bg-moss flex items-center justify-center"><span class="material-symbols-outlined text-3xl text-bark">image</span></div>
+                            }
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full @(Model[3].NoTypeAnnonce == 1 ? "bg-sage text-parchment" : "bg-clay text-parchment") text-[11px] font-bold shadow">
+                                @(Model[3].NoTypeAnnonce == 1 ? "Lost" : "Found")
+                            </span>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="relative rounded-2xl overflow-hidden border border-sand bg-cream shadow-sm">
+                            <div class="w-full h-48 bg-moss flex items-center justify-center"><span class="material-symbols-outlined text-4xl text-clay">headphones</span></div>
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-clay text-parchment text-[11px] font-bold shadow">Found</span>
+                        </div>
+                    }
+
+                    @if (Model != null && Model.Count > 4)
+                    {
+                        <div class="relative rounded-2xl overflow-hidden border border-sand bg-cream shadow-sm flex-1">
+                            @if (Model[4].Photos != null && Model[4].Photos.Any())
+                            {
+                                <img src="@Model[4].Photos.First().CheminFichier" alt="@Model[4].Titre" class="w-full h-40 object-cover" />
+                            }
+                            else
+                            {
+                                <div class="w-full h-40 bg-moss flex items-center justify-center"><span class="material-symbols-outlined text-3xl text-bark">image</span></div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="relative rounded-2xl overflow-hidden border border-sand bg-cream shadow-sm flex-1">
+                            <div class="w-full h-40 bg-moss flex items-center justify-center"><span class="material-symbols-outlined text-3xl text-sage">visibility</span></div>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Toast flottant -->
+            <div class="hidden sm:flex items-center gap-3 bg-cream border border-sand rounded-2xl px-4 py-3 shadow-lg mt-4 lg:mt-0 lg:absolute lg:-bottom-8 lg:left-6">
+                <span class="w-9 h-9 rounded-xl bg-clay-soft text-clay flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[20px]">check_circle</span>
+                </span>
+                <div class="text-xs">
+                    <div class="font-bold text-forest">Objet retrouvé !</div>
+                    <div class="text-bark">Communauté FINDIT • À l'instant</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 2. How It Works -->
+<section id="how-it-works" class="max-w-7xl w-full mx-auto px-6 mt-20">
+    <div class="bg-gradient-to-br from-sage-dark via-sage to-sage-dark text-parchment rounded-3xl p-8 sm:p-12 lg:p-14 shadow-xl flex flex-col gap-10">
+        <div class="text-center max-w-2xl mx-auto flex flex-col gap-2">
+            <span class="text-xs font-bold uppercase tracking-widest text-clay-soft">How It Works</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-semibold text-parchment text-balance">Three simple steps from lost to found.</h2>
+            <p class="text-sm text-parchment leading-relaxed">Whether you lost something on your commute or found an unattended item, FINDIT guides both sides to a safe handover.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+            <article class="bg-cream text-forest rounded-3xl p-7 shadow-md flex flex-col gap-4 h-full">
+                <span class="w-14 h-14 rounded-2xl bg-sage text-parchment flex items-center justify-center shadow-sm">
+                    <span class="material-symbols-outlined text-[26px]">search</span>
+                </span>
+                <h3 class="font-display text-2xl font-semibold text-forest">Search</h3>
+                <p class="text-sm text-bark leading-relaxed">Look for your lost object using keyword search and smart filters for category, color, and neighborhood.</p>
+            </article>
+
+            <article class="bg-cream text-forest rounded-3xl p-7 shadow-md flex flex-col gap-4 h-full">
+                <span class="w-14 h-14 rounded-2xl bg-clay text-parchment flex items-center justify-center shadow-sm">
+                    <span class="material-symbols-outlined text-[26px]">campaign</span>
+                </span>
+                <h3 class="font-display text-2xl font-semibold text-forest">Report</h3>
+                <p class="text-sm text-bark leading-relaxed">Publish an announcement if you find something—upload a photo, note the location, and add the date.</p>
+            </article>
+
+            <article class="bg-cream text-forest rounded-3xl p-7 shadow-md flex flex-col gap-4 h-full">
+                <span class="w-14 h-14 rounded-2xl bg-moss text-sage-dark border border-sand flex items-center justify-center shadow-sm">
+                    <span class="material-symbols-outlined text-[26px]">handshake</span>
+                </span>
+                <h3 class="font-display text-2xl font-semibold text-forest">Reconnect</h3>
+                <p class="text-sm text-bark leading-relaxed">Contact the owner through private in-app messaging, verify a detail, and help return the object safely.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- 3. CTA Finale -->
+<section class="max-w-7xl w-full mx-auto px-6 mt-20">
+    <div class="bg-gradient-to-r from-sage-dark via-sage to-clay text-parchment rounded-3xl p-10 sm:p-14 lg:p-16 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+        <div class="max-w-xl flex flex-col gap-3">
+            <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-balance">
+                Your Lost Item Might Be Closer Than You Think.
+            </h2>
+            <p class="text-sm sm:text-base text-parchment leading-relaxed">
+                Join FINDIT for free to browse local listings, report found items, and message neighbors securely.
+            </p>
+        </div>
+        <a asp-controller="Account" asp-action="Register" class="px-8 py-4 rounded-2xl bg-cream text-forest text-base font-bold shadow-lg hover:bg-parchment transition-colors shrink-0">
+            Join FINDIT Today
+        </a>
+    </div>
+</section>
